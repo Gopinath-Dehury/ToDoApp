@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <!-- Bootstrap CSS for modern styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container-center {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .btn-custom {
+            margin: 10px;
+            min-width: 200px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container container-center">
+    <div class="text-center mb-5">
+        <h1 class="display-4">Task Management App</h1>
+        <p class="lead">Select an option to get started.</p>
+    </div>
+
+    <div class="d-grid gap-3 col-6 mx-auto">
+        <!--
+            Button to navigate to the create task page.
+            The `th:href` attribute specifies the URL for the new task form.
+        -->
+                <p class="lead"  th:text="${msg}"></p>
+        <a th:href="@{show-create-task-form}" th:method="post" class="btn btn-primary btn-lg btn-custom" role="button">
+            Create New Task
+        </a>
+
+        <!--
+            Button to navigate to the show tasks page.
+            This will display all tasks in the system.
+        -->
+        <a th:href="@{show-tasks}" class="btn btn-secondary btn-lg btn-custom" role="button">
+            Show All Tasks
+        </a>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
